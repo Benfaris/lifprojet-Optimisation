@@ -1,0 +1,17 @@
+# Fichiers générés par les scripts
+planning.xlsx
+*.mps
+*.sol
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Fichiers temporaires des éditeurs et de LibreOffice / Excel
+.~lock.*#
+~$*
+.DS_Store
+.vscode/
+.idea/

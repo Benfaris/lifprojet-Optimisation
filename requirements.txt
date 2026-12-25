@@ -1,0 +1,4 @@
+pulp>=4.0
+pandas
+openpyxl
+requests
