@@ -47,8 +47,9 @@ du système (`coinor-cbc`) ou avec `pip install cbcbox`.
 
 ## Exécution
 
-**Tous les scripts se lancent depuis la racine du dépôt**, car ils lisent `DATA_V1.xlsx`
-et `planning.xlsx` dans le dossier courant.
+Les scripts trouvent leurs fichiers à partir de leur propre emplacement dans le dépôt
+(`DATA_V1.xlsx` et `planning.xlsx` à la racine) : ils peuvent être lancés depuis n'importe quel dossier.
+Les commandes ci-dessous sont écrites depuis la racine du dépôt.
 
 ### PuLP sans mutualisation
 
@@ -63,7 +64,7 @@ python pulp/donnees_reelles/v1_data.py      # ... jusqu'à v4_data.py
 ```bash
 python pulp/mutualisation/calcul_distance.py   # 1. géocode les communes (API geo.api.gouv.fr, accès Internet)
                                                #    et écrit la feuille distance_inter_points de DATA_V1.xlsx
-python pulp/mutualisation/mutualisation.py     # 2. choisit les paires de points et écrit planning.xlsx
+python pulp/mutualisation/mutualisation.py     # 2. choisit les paires de points et écrit planning.xlsx à la racine
 python pulp/mutualisation/v5_data.py           # 3. planifie les tournées de planning.xlsx
 ```
 

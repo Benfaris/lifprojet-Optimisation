@@ -2,10 +2,14 @@ import pulp as pl
 import pandas as p
 import math
 import itertools
+from pathlib import Path
 
 # ---- LECTURE DU FICHIER EXCEL ----
 
-data = p.read_excel("./DATA_V1.xlsx", sheet_name="Feuille 1", header=2, usecols="A,C,D,G", engine="openpyxl")
+RACINE_DU_DEPOT = Path(__file__).resolve().parents[2]   # RACINE DU DEPOT : LE SCRIPT EST DANS pulp/<dossier>/
+FICHIER_DE_DONNEES = RACINE_DU_DEPOT / "DATA_V1.xlsx"   # FICHIER DE DONNEES A LA RACINE DU DEPOT
+
+data = p.read_excel(FICHIER_DE_DONNEES, sheet_name="Feuille 1", header=2, usecols="A,C,D,G", engine="openpyxl")
 
 data.columns = ["vehicule", "hrdv", "attente_aller", "distance_km"]
 

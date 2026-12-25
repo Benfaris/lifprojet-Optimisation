@@ -1,10 +1,12 @@
 import requests
 import pandas as p
 import math as m
+from pathlib import Path
 
 # ---- PARAMETRES ----
 
-FICHIER_DES_DONNEES = "./DATA_V1.xlsx"
+RACINE_DU_DEPOT = Path(__file__).resolve().parents[2]   # RACINE DU DEPOT : LE SCRIPT EST DANS pulp/<dossier>/
+FICHIER_DES_DONNEES = RACINE_DU_DEPOT / "DATA_V1.xlsx"   # FICHIER DE DONNEES A LA RACINE DU DEPOT
 FEUILLE_DE_DONNEES = "Feuille 1"
 COEFFICIENT_DE_DETOUR = 1.3
 R = 6371   # RAYON DE LA TERRE 

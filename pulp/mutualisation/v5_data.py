@@ -2,9 +2,11 @@ import pulp as pl
 import pandas as p
 import math
 import itertools
+from pathlib import Path
 
 
-FICHIER_DE_DONNEES = "./planning.xlsx"
+RACINE_DU_DEPOT = Path(__file__).resolve().parents[2]   # RACINE DU DEPOT : LE SCRIPT EST DANS pulp/<dossier>/
+FICHIER_DE_DONNEES = RACINE_DU_DEPOT / "planning.xlsx"   # FICHIER PRODUIT PAR mutualisation.py A LA RACINE DU DEPOT
 FEUILLE_DE_DONNEES = "Sheet1" 
 
 # ---- LECTURE DU FICHIER EXCEL ----

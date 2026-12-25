@@ -2,10 +2,13 @@ import pulp as pl
 import pandas as p
 import math as m
 import itertools
+from pathlib import Path
 
 # ---- PARAMETRES ----
 
-FICHIER_DE_DONNEES = "./DATA_V1.xlsx"
+RACINE_DU_DEPOT = Path(__file__).resolve().parents[2]   # RACINE DU DEPOT : LE SCRIPT EST DANS pulp/<dossier>/
+FICHIER_DE_DONNEES = RACINE_DU_DEPOT / "DATA_V1.xlsx"   # FICHIER DE DONNEES A LA RACINE DU DEPOT
+FICHIER_DU_PLANNING = RACINE_DU_DEPOT / "planning.xlsx"   # FICHIER DES TOURNEES ECRIT A LA RACINE DU DEPOT
 FEUILLE_DE_DONNEES = "distance_inter_points" 
 JOUR = p.Timestamp("2026-05-26")   # ON INDIQUE LE JOUR QUE NOUS VOULONS
 AVANCE_MAX = 30
@@ -139,4 +142,4 @@ print(f"{len(planning)} tournées dont {len(pairesChoisies)} paires, {economie:.
 
 # ---- CREATION DU NOUVEAU FICHIER POST MUTUALISATION ----
 
-planning.to_excel("planning.xlsx", index=False)
+planning.to_excel(FICHIER_DU_PLANNING, index=False)
